@@ -1,0 +1,185 @@
+﻿/* === 子关卡选择页 === */
+
+.level-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 60px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(0, 255, 136, 0.04) 0%, transparent 60%),
+    var(--bg-dark);
+  overflow-y: auto;
+}
+
+.level-error {
+  color: var(--neon-red);
+  font-size: 24px;
+  margin-top: 100px;
+}
+
+/* 顶部操作行 */
+.level-top-row {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* 返回按钮 */
+.level-back {
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13px;
+  padding: 8px 18px;
+  border: 1px solid var(--border-glow);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+.level-back:hover {
+  color: var(--neon-green);
+  border-color: var(--neon-green);
+}
+
+/* 图鉴按钮 */
+.level-encyclopedia-btn {
+  background: transparent;
+  color: var(--neon-cyan);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 22px;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  transition: all 0.2s;
+  letter-spacing: 2px;
+}
+.level-encyclopedia-btn:hover {
+  color: var(--bg-dark);
+  background: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+/* 标题区 */
+.level-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.level-world-name {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-shadow: 0 0 20px rgba(0, 255, 136, 0.25);
+  margin-bottom: 6px;
+}
+
+.level-world-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 3px;
+}
+
+/* 进度条 */
+.level-progress-bar {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: 6px;
+  background: var(--bg-card);
+  margin-bottom: 36px;
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+}
+
+.level-progress-fill {
+  height: 100%;
+  transition: width 0.5s;
+  box-shadow: 0 0 8px var(--accent, var(--neon-green));
+}
+
+.level-progress-text {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+/* 关卡网格 - 2行5列 */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 120px);
+  grid-template-rows: repeat(2, 130px);
+  gap: 20px;
+  justify-content: center;
+  max-width: 720px;
+  width: 100%;
+}
+
+.level-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glow);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+}
+
+.level-card.unlocked:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent, var(--neon-green));
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.08);
+}
+
+.level-card.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.level-card.completed {
+  border-color: var(--accent, var(--neon-green));
+  opacity: 0.8;
+}
+
+.level-number {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.lock-small {
+  font-size: 24px;
+  filter: grayscale(1);
+}
+
+.level-name {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.level-stars {
+  font-size: 14px;
+  color: var(--neon-orange);
+  letter-spacing: 2px;
+}
+
+.level-status {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.completed-status {
+  color: var(--neon-green);
+}
